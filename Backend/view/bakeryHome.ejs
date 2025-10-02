@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cakecious</title>
+    <link rel="stylesheet" href="../css/bakery.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Edu+NSW+ACT+Cursive:wght@400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Sansita+Swashed:wght@300..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Edu+NSW+ACT+Cursive:wght@400..700&family=Lora:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Sansita+Swashed:wght@300..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet">
+</head>
+<style>
+   .flash-message {
+  margin: 15px auto;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  width: 35%;
+}
+
+.flash-message.error {
+  background: #ffe0e6;
+  color: #d6336c;
+  border: 1px solid #ff99b5;
+}
+
+.flash-message.success {
+  background: #e6ffed;
+  color: #2f9e44;
+  border: 1px solid #8ce99a;
+}
+
+</style>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-contact margin-left">
+    <p>
+        <img src="../images/newicons/phone.png" alt="">
+        <%= header.contact.phone %>
+    </p>
+    <p>
+        <img src="../images/newicons/email.png" alt="">
+        <%= header.contact.email %>
+    </p>
+</div>
+                    
+    <!-- FLASH MESSAGES -->
+<% if (error_msg && error_msg.length > 0) { %>
+  <div class="flash-message error"><%= error_msg %></div>
+<% } %>
+
+<% if (success_msg && success_msg.length > 0) { %>
+  <div class="flash-message success"><%= success_msg %></div>
+<% } %>
+            <div class="icons margin-right">
+                <% header.socialIcons.forEach(icon => { %>
+                    <a href="<%= icon.link %>" target="_blank">
+                        <img src="<%= icon.image %>" alt="<%= icon.platform %>">
+                    </a>
+                <% }) %>
+                <div style="border: 1px solid white; height: 20px;"></div>
+                <form action="/api/logout" method="POST" style="display:inline;">
+                  <button type="submit" style="border:none; background:none; cursor:pointer; padding:0;">
+                    <img src="../images/newicons/logout.png" 
+                         alt="Logout" 
+                         style="height:22px; width:22px;">
+                  </button>
+                </form>
+            </div>
+            
+        </div>
+        <div class="navbar">
+            <div class="logo margin-left">
+                <img src="../images/logo/cakecious.png" alt="">
+            </div>
+            <div class="inner-nav margin-right">
+                <% header.navLinks.forEach(link => { %>
+                    <a href="<%= link.link %>"><%= link.name %></a>
+                <% }) %>
+            </div>
+
+        </div>
+
+        <img src="../images/new/navcurve.png" alt="" class="navcurve">
+
+            <!-- background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), /* gradient overlay */ url(../images/new/slider-1.jpg); -->
+        <div class="main" style="background-image:linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),  url('<%= hero.backgroundImage %>')">
+    <div class="main-content margin-left">
+        <h1><%= hero.title %></h1>
+        <h2><%= hero.subtitle %></h2>
+        <a href="<%= hero.buttonLink %>">
+            <button><%= hero.buttonText %></button>
+        </a>
+    </div>
+</div>
+
+        <div class="welcome">
+    <div class="welcome-content margin-left">
+        <h2><%= welcome.heading %></h2>
+        <h3><%= welcome.subHeading %></h3>
+        <p><%= welcome.description %></p>
+        <a href="<%= welcome.buttonLink %>">
+            <button class="welcome-btn"><%= welcome.buttonText %></button>
+        </a>
+    </div>
+    <div class="welcome-img margin-right" >
+        <img src="<%= welcome.image %>" alt="">
+        <!-- If you want it as img tag instead, use: <img src="<%= welcome.image %>" alt="Welcome Image"> -->
+    </div>
+</div>
+
+        <div class="items">
+    <h2 class="margin-left"><%= cakeSection.sectionHeading %></h2>
+    <h3 class="margin-left"><%= cakeSection.sectionSubheading %></h3>
+    <div class="cards-container">
+        <% cakeSection.cakes.forEach(cake => { %>
+            <div class="cake-card">
+                <div class="cake-img">
+                    <img src="<%= cake.image %>" alt="<%= cake.name %>">
+                </div>
+                <div class="card-content">
+                    <h4><%= cake.name %></h4>
+                    <button>Add to Cart</button>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</div>
+<!-- ../images/new/special-recipe-bg.jpg -->
+
+        <div class="special" style="background: url('<%= special.backgroundImage %>') no-repeat center center; background-size: cover;  background-attachment: fixed;">
+            <div class="special-img margin-left">
+                <img src="<%= special.image %>" alt="">
+            </div>
+            <div style="border: 1px solid white; height: 65%;"></div>
+            <div class="special-content margin-right">
+                <h2><%= special.heading %></h2>
+                <p><%= special.description %>
+                </p>
+                <button><%= special.buttonText %></button>
+            </div>
+        </div>
+
+        <div class="services">  
+            <h2>Main Services We Provide</h2>
+            <div class="service-cards">
+                <% services.forEach((service, index) => { %>
+                    <div class="service-card <%= index === 0 ? 'margin-left' : (index === services.length - 1 ? 'margin-right' : '') %>">
+                        <div class="service-img">
+                            <img src="<%= service.image %>" alt="<%= service.title %>">
+                        </div>
+                        <div class="service-content">
+                            <h3><%= service.title %></h3>
+                            <p><%= service.description %></p>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+        
+       <div class="menu">
+    <div class="menu-header">
+        <h2 class="margin-left"><%= menuSection.heading %></h2>
+        <p class="margin-left"><%= menuSection.subheading %></p>
+    </div>
+    <div class="menu-items">
+        <div class="menu-left">
+            <% menuLeft.forEach(item => { %>
+                <div class="menu-item">
+                    <h4><%= item.name %></h4>
+                    <p>
+                        <%= item.description %>
+                        <span>$<%= item.price.toFixed(2) %></span>
+                    </p>
+                </div>
+            <% }) %>
+        </div>
+        <div class="menu-right margin-right">
+            <% menuRight.forEach(item => { %>
+                <div class="menu-item">
+                    <h4><%= item.name %></h4>
+                    <p>
+                        <%= item.description %>
+                        <span>$<%= item.price.toFixed(2) %></span>
+                    </p>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+</div>
+
+        <div class="client-says">
+             <% const client = clientSection.clients[0]; %>
+            <div class="client-img">
+                <img src="<%= client.image %>" alt="">
+                <h3>“</h3>
+            </div>
+            <div style="border: 1px solid white; height: 100px; "></div>
+            
+            <div class="client-content">
+                <h3><%= clientSection.sectionHeading %></h3>
+                <p><%= client.feedback %></p>
+                <h5>- <%= client.clientName %>, <%= client.designation %></h5>
+            </div>
+        </div>
+
+        <div class="chef">
+    <div class="chef-content">
+        <h3><%= chefSection.sectionHeading %></h3>
+        <p><%= chefSection.sectionDescription %></p>
+    </div>
+
+    <% if (chefSection.chefs && chefSection.chefs.length > 0) { %>
+        <% chefSection.chefs.forEach(chef => { %>
+            <div class="chef-img">
+                <div class="chef-img-box">
+                    <img src="<%= chef.image %>" alt="<%= chef.name %>">
+                </div>
+                <div class="chef-img-content">
+                    <h4><%= chef.name %></h4>
+                    <h5><%= chef.designation %></h5>
+                </div>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <p>No chefs available</p>
+    <% } %>
+</div>
+
+
+        <div class="blogs">
+    <div class="blog-content">
+        <h3><%= blogSection.sectionHeading %></h3>
+        <h5><%= blogSection.sectionSubheading %></h5>
+    </div>
+
+    <div class="blog-images">
+        <div class="blog-bg-img" style="background-image: url('<%= blogSection.bgImage %>');">
+            <p class="margin-left"><%= blogSection.bgText %></p>
+        </div>
+
+        <% blogSection.blogs.forEach(blog => { %>
+            <div class="blog-img">
+                <div class="blog-img-img">
+                    <img src="<%= blog.image %>" alt="">
+                </div>
+                <div class="blog-img-content">
+                    <h5><%= blog.subtitle %></h5>
+                    <h4><%= blog.title %></h4>
+                    <p><%= blog.description %></p>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</div>
+
+
+        <div class="contact">
+     <div class="contact-divs">
+        <!-- About & Social -->
+        <div class="contact-div">
+            <p class="margin-left"><%= contact.aboutText %></p>
+            <p class="margin-left">
+                <% contact.socialIcons.forEach(icon => { %>
+                    <a href="<%= icon.link %>">
+                        <img src="<%= icon.image %>" alt="<%= icon.platform %>">
+                    </a>
+                <% }) %>
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="contact-div">
+            <h3>Quick Links</h3>
+            <ul>
+                <% contact.quickLinks.forEach(link => { %>
+                    <a href="<%= link.link %>">
+                        <li><%= link.name %></li>
+                    </a>
+                <% }) %>
+            </ul>
+        </div>
+
+        <!-- Work Times -->
+        <div class="contact-div">
+            <h3>Work Times</h3>
+            <ul>
+                <% contact.workTimes.forEach(time => { %>
+                    <li><%= time.day %> : <%= time.time %></li>
+                <% }) %>
+            </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-div">
+            <h3>Contact Info</h3>
+            <ul class="list">
+                <li id="number"><%= contact.contactInfo.phone %></li>
+                <li><%= contact.contactInfo.storeName %></li>
+                <li><%= contact.contactInfo.address %></li>
+                <li><%= contact.contactInfo.email %></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="margin-left"><%= footer.leftText %></div>
+        <div class="margin-right">
+            <%= footer.rightText %>
+            <% if (footer.links && footer.links.length) { %>
+                <% footer.links.forEach(link => { %>
+                    <a href="<%= link.link %>"><%= link.name %></a>
+                <% }) %>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <script>
+  setTimeout(() => {
+    document.querySelectorAll(".flash-message").forEach(el => el.style.display = "none");
+  }, 3000); // hide after 3s
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bakery</title>
+  <link rel="stylesheet" href="../public/css/home.css">
+   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  
+   <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Edu+NSW+ACT+Cursive:wght@400..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet"> -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Edu+NSW+ACT+Cursive:wght@400..700&family=Sansita+Swashed:wght@300..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/png" href="../public/images/logo/logo2.png">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="top-bar">
+  <div class="margin-div header" >
+    <div>
+      <p>Contact us: patisserie@bakery.com</p>
+    </div>
+    <div style="display: flex; " >
+      <button class="cart-btn">Contact</button>
+      <p style="margin-left: 10px;">+91-987654320</p>
+    </div>
+  </div>
+</div>
+
+    <nav class="navbar margin-div">
+      
+      <ul class="nav-links" id="nav-links-left">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Menu</a></li>
+        <li><a href="#">Cakes</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+      <div class="menu-toggle" id="menu-toggle">☰</div>
+      <div class="logo2">Patisserie</div>
+      <ul class="nav-links" id="nav-links-right">
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <a href="#">
+        <img src="../public//images/icons/cart.png" alt="cart">
+      </a>
+
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1 class="font-family">Delight in <br> every bite!</h1>
+    <p>Exquisite cakes, macarons & cupcakes baked with love.</p>
+    <button class="btn">Order Now</button>
+  </section>
+
+  <!-- Signature Section -->
+  <section class="signature margin-div">
+    <h2 class="font-family">Signature</h2>
+    <div class="card-container">
+      <div class="card">
+        <img src="../public/images/cakecandy.jpeg" alt="Custom Cakes">
+        <h3>Custom Cakes</h3>
+        <p>Special cakes made to order</p>
+        <a href="#">Click for details</a>
+      </div>
+      <div class="card">
+        <img src="../public/images/cakewithcherry.jpeg" alt="Macarons">
+        <h3>Macarons</h3>
+        <p>Delicious handcrafted macarons</p>
+        <a href="#">Click for details</a>
+      </div>
+      <div class="card">
+        <img src="../public/images/cupcake.jpeg" alt="Cupcake Collections">
+        <h3>Cupcake Collections</h3>
+        <p>Sweet & colorful cupcakes</p>
+        <a href="#">Click for details</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Holiday Collection -->
+  <section class="holiday">
+    <div class="holiday-content margin">
+      <h2 class="font-family">Holiday Collection</h2>
+      <p class="offer">20% OFF</p>
+      <button class="btn">Order Today</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="margin-div">
+    <div class="footer-container">
+      <div class="social-icons">
+        <a href="#">
+          <img src="../public/images/icons/instagram.png" alt="instagram">
+        </a>
+        <div class="icon-content">
+          <h3 class="icon-heading">instagram</h3>
+          <p class="icon-p">instagram@example</p>
+        </div>
+      </div>
+      <div class="social-icons">
+        <a href="#">
+          <img src="../public/images/icons/facebook.png" alt="facebook">
+        </a>
+        <div class="icon-content">
+          <h3 class="icon-heading">Facebook</h3>
+           <p class="icon-p">facebook@example</p>
+        </div>
+      </div>
+      <div id="divider"></div>
+      <div class="social-icons">
+        <a href="#">
+          <img src="../public/images/icons/telegram.png" alt="telegram">
+        </a>
+        <div class="icon-content">
+          <h3 class="icon-heading">Telegram</h3>
+           <p class="icon-p">telegram@exmple</p>
+        </div>
+      </div>
+      <div class="social-icons">
+        <a href="#">
+          <img src="../public/images/icons/twitter.png" alt="twitter">
+        </a>
+        <div class="icon-content">
+          <h3 class="icon-heading">Twitter</h3>
+           <p class="icon-p">Twitter@example</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+  <script>
+  const menuToggle = document.getElementById("menu-toggle");
+  const navLinksLeft = document.getElementById("nav-links-left");
+  const navLinksRight = document.getElementById("nav-links-right");
+
+  menuToggle.addEventListener("click", () => {
+    navLinksLeft.classList.toggle("active");
+    navLinksRight.classList.toggle("active");
+  });
+</script>
+
+</html>
